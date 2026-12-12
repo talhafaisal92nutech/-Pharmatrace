@@ -1,3 +1,7 @@
+/* PharmaTrace (PT-MT-2026-001)
+   Copyright (c) 2026 Muhammad Talha. All rights reserved.
+   Original work by Muhammad Talha, NUTECH Islamabad. */
+
 /* PharmaTrace — application logic.
    Static single-page app. Seed data comes from js/data.js; anything the
    user adds or changes is kept in localStorage so it survives a reload. */

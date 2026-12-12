@@ -1,3 +1,7 @@
+/* PharmaTrace (PT-MT-2026-001)
+   Copyright (c) 2026 Muhammad Talha. All rights reserved.
+   Original work by Muhammad Talha, NUTECH Islamabad. */
+
 /* PharmaTrace seed data.
    Realistic demonstration data for the GitHub showcase build.
    The academic version of this project stores the same entities in

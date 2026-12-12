@@ -151,6 +151,15 @@ Education) and SDG 9 (Industry, Innovation and Infrastructure).
 
 **Muhammad Talha** (F23604030) — Computer Engineering, NUTECH Islamabad.
 
+## Copyright
+
+© 2026 Muhammad Talha. All rights reserved.
+
+PharmaTrace (PT-MT-2026-001) is original work by Muhammad Talha, NUTECH Islamabad.
+The project signature PT-MT-2026-001 appears in the app footer and source headers.
+
 ## License
 
-Released under the [MIT License](LICENSE).
+Released under the [MIT License](LICENSE). The copyright notice above and in
+the LICENSE file must be kept in all copies or substantial portions of this
+software.
