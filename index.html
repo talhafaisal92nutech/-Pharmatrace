@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PharmaTrace — Pharmaceutical Batch Traceability and Recall Management</title>
+<meta name="description" content="Track every pharmaceutical batch from manufacturer to distributor to pharmacy, manage drug recalls, and run a pharmacy counter that refuses to sell recalled or expired stock.">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230e6b6e' stroke-width='2'%3E%3Cpath d='M12 3v18M5 8c4 3 10 3 14 0M5 16c4-3 10-3 14 0'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip-link" href="#view">Skip to content</a>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M10.5 3.5h3M12 3.5v4M8 7.5h8l1.2 11a2 2 0 0 1-2 2.2H8.8a2 2 0 0 1-2-2.2L8 7.5z"/>
+          <path d="M12 11v6M9 14h6"/>
+        </svg>
+      </span>
+      <div>
+        <div class="brand-name">PharmaTrace</div>
+        <div class="brand-sub">Batch traceability and recalls</div>
+      </div>
+    </div>
+
+    <div class="role-box">
+      <label for="roleSelect">Viewing as</label>
+      <select id="roleSelect">
+        <option value="regulator">Regulator</option>
+        <option value="manufacturer">Manufacturer</option>
+        <option value="pharmacy">Pharmacy</option>
+      </select>
+      <p class="role-note" id="roleNote"></p>
+    </div>
+
+    <nav class="nav" id="mainNav" aria-label="Main">
+      <div class="nav-section">Overview</div>
+      <button class="nav-item is-active" data-view="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3.5" y="3.5" width="7" height="9" rx="1"/><rect x="13.5" y="3.5" width="7" height="5" rx="1"/><rect x="13.5" y="11.5" width="7" height="9" rx="1"/><rect x="3.5" y="15.5" width="7" height="5" rx="1"/></svg>
+        Dashboard
+      </button>
+      <button class="nav-item" data-view="alerts">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>
+        Alerts
+        <span class="nav-count" id="navAlertCount"></span>
+      </button>
+
+      <div class="nav-section">Registry</div>
+      <button class="nav-item" data-view="batches">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>
+        Batch registry
+      </button>
+      <button class="nav-item" data-view="recalls">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5L2.8 20h18.4L12 3.5z"/><path d="M12 10v4.5M12 17.4v.1"/></svg>
+        Recalls
+        <span class="nav-count" id="navRecallCount"></span>
+      </button>
+      <button class="nav-item" data-view="lookup">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path d="M14 14h2.5v2.5H14zM18.5 18.5H20V20h-1.5zM14 19.5h1.5M19.5 14v1.5"/></svg>
+        Batch lookup
+      </button>
+
+      <div class="nav-section">Pharmacy counter</div>
+      <button class="nav-item" data-view="pos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.6H7a1.8 1.8 0 0 1-1.8-1.6L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg>
+        Sale counter
+      </button>
+      <button class="nav-item" data-view="stock">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9.5L12 4l8 5.5V20"/><path d="M4 20h16M9.5 20v-6h5v6"/></svg>
+        Stock and inventory
+        <span class="nav-count nav-count-amber" id="navStockCount"></span>
+      </button>
+      <button class="nav-item" data-view="purchases">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12V21l-2-1.6-2 1.6-2-1.6-2 1.6-2-1.6L6 21z"/><path d="M9 8h6M9 12h6"/></svg>
+        Purchase orders
+      </button>
+      <button class="nav-item" data-view="customers">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0"/><path d="M16 5.2a3.4 3.4 0 0 1 0 5.9M18.2 14.4A6.2 6.2 0 0 1 21.2 20"/></svg>
+        Customers
+      </button>
+      <button class="nav-item" data-view="prescriptions">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M12 10v6M9 13h6"/></svg>
+        Prescriptions
+      </button>
+      <button class="nav-item" data-view="sales">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 20V11M10 20V5M15 20v-7M20 20H3"/></svg>
+        Sales and returns
+      </button>
+
+      <div class="nav-section">Partners</div>
+      <button class="nav-item" data-view="manufacturers">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l6 4v-4l6 4V5h4v16H3z"/><path d="M7 17.5h.1M11 17.5h.1M15 17.5h.1"/></svg>
+        Manufacturers
+      </button>
+      <button class="nav-item" data-view="distributors">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6h12v11h-12zM14.5 10h4l3 3.5V17h-7"/><circle cx="6.5" cy="17.8" r="1.9"/><circle cx="17.5" cy="17.8" r="1.9"/></svg>
+        Distributors
+      </button>
+      <button class="nav-item" data-view="pharmacies">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8.5L12 3l8 5.5V21"/><path d="M12 9v7M8.5 12.5h7M4 21h16"/></svg>
+        Pharmacies
+      </button>
+
+      <div class="nav-section">Records</div>
+      <button class="nav-item" data-view="reports">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
+        Reports
+      </button>
+      <button class="nav-item" data-view="activity">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16M4 12h16M4 18.5h10"/></svg>
+        Activity log
+      </button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <p>DBMS Complex Engineering Problem<br>NUTECH, Islamabad</p>
+      <p class="sidebar-author">Built by Muhammad Talha</p>
+      <button class="btn btn-ghost btn-small" id="resetDataBtn" type="button">Reset demo data</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1 id="pageTitle">Dashboard</h1>
+        <p class="page-sub" id="pageSub">Overview of batches, recalls and supply-chain partners.</p>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-secondary" id="printBtn" type="button">Print</button>
+        <button class="btn btn-secondary" id="addBatchBtn" type="button">Add batch</button>
+        <button class="btn btn-primary" id="addRecallBtn" type="button">New recall</button>
+      </div>
+    </header>
+
+    <section id="view" class="view" aria-live="polite"></section>
+
+    <footer class="footer">
+      PharmaTrace, pharmaceutical batch traceability and recall management, with a pharmacy
+      counter that blocks recalled and expired batches at sale. Demonstration build with
+      sample data; the academic version runs on MySQL (InnoDB). Built by Muhammad Talha.
+    </footer>
+  </main>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="printArea" aria-hidden="true"></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
